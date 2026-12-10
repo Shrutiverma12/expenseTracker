@@ -1,6 +1,7 @@
 import ExpenseUser from '../models/userModel.js';
 import User from '../models/userModel.js';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 
 export const signup = async (req, res) => {
   try {
@@ -91,7 +92,7 @@ export const signin = async (req, res) => {
     }
 
     // 6. Generate JWT token
-    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, {
+    const token = jwt.sign({ id: user.id }, 'Expense', {
       expiresIn: '1d',
     });
 

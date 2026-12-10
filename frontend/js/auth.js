@@ -70,6 +70,8 @@ if (signinForm) {
         throw new Error(data.message);
       }
 
+      alert('User loged in successfully');
+
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
 
