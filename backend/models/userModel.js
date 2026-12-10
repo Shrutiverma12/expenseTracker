@@ -1,7 +1,7 @@
 import { DataTypes } from 'sequelize';
 import sequelize from '../config/db.js';
 
-const User = sequelize.define('User', {
+const ExpenseUser = sequelize.define('ExpenseUser', {
   id: {
     type: DataTypes.INTEGER,
     autoIncrement: true,
@@ -17,9 +17,6 @@ const User = sequelize.define('User', {
     type: DataTypes.STRING(150),
     allowNull: false,
     unique: true,
-    validate: {
-      isEmail: true,
-    },
   },
 
   password: {
@@ -28,4 +25,4 @@ const User = sequelize.define('User', {
   },
 });
 
-export default User;
+export default ExpenseUser;

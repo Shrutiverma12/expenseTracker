@@ -1,3 +1,4 @@
+import ExpenseUser from '../models/userModel.js';
 import User from '../models/userModel.js';
 import bcrypt from 'bcryptjs';
 
@@ -15,7 +16,7 @@ export const signup = async (req, res) => {
     const normalizedEmail = email.trim().toLowerCase();
 
     // Check existing user
-    const existingUser = await User.findOne({
+    const existingUser = await ExpenseUser.findOne({
       where: { email: normalizedEmail },
     });
 
@@ -29,7 +30,7 @@ export const signup = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // Create user
-    const newUser = await User.create({
+    const newUser = await ExpenseUser.create({
       name: name.trim(),
       email: normalizedEmail,
       password: hashedPassword,
@@ -69,7 +70,7 @@ export const signin = async (req, res) => {
     // 3. Find user in database
     const normalizedEmail = email.trim().toLowerCase();
 
-    const user = await User.findOne({
+    const user = await ExpenseUser.findOne({
       where: { email: normalizedEmail },
     });
 
