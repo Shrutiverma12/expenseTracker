@@ -79,7 +79,7 @@ if (signinForm) {
       message.textContent = data.message;
 
       // Dashboard will be created later
-      // window.location.href = 'dashboard.html';
+      window.location.href = 'dashboard.html';
     } catch (error) {
       message.style.color = 'red';
       message.textContent = error.message;

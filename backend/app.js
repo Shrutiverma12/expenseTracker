@@ -3,7 +3,8 @@ import cors from 'cors';
 
 import sequelize from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
-import User from './models/userModel.js';
+import expenseRoutes from './routes/expenseRoutes.js';
+import Expense from './models/expenseModel.js';
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.use(express.json());
 
 // Authentication routes
 app.use('/api/auth', authRoutes);
+app.use('/api/expenses', expenseRoutes);
 
 // Test route
 app.get('/', (req, res) => {
